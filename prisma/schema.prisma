@@ -1,0 +1,22 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model StockEntry {
+  id          String   @id @default(uuid()) @db.Uuid
+  tradeDate   DateTime @map("trade_date") @db.Date
+  stockCode   String   @map("stock_code") @db.VarChar(20)
+  lot         Decimal  @db.Decimal(10, 2)
+  avgBuy      Decimal  @map("avg_buy") @db.Decimal(18, 2)
+  avgSell     Decimal  @map("avg_sell") @db.Decimal(18, 2)
+  percentage  Decimal  @db.Decimal(10, 2)
+  note        String?  @db.Text
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamp(6)
+  updatedAt   DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamp(6)
+
+  @@map("stock_entries")
+}
