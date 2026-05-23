@@ -15,8 +15,24 @@ model StockEntry {
   avgSell     Decimal  @map("avg_sell") @db.Decimal(18, 2)
   percentage  Decimal  @db.Decimal(10, 2)
   note        String?  @db.Text
+  rdnId       String   @map("rdn_id") @db.Uuid
   createdAt   DateTime @default(now()) @map("created_at") @db.Timestamp(6)
   updatedAt   DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamp(6)
 
+  rdn         Rdn      @relation(fields: [rdnId], references: [id])
+
   @@map("stock_entries")
+}
+
+model Rdn {
+  id        String       @id @default(uuid()) @db.Uuid
+  name      String       @db.VarChar(255)
+  buyFee    Decimal      @map("buy_fee") @db.Decimal(5, 2)
+  sellFee   Decimal      @map("sell_fee") @db.Decimal(5, 2)
+  createdAt DateTime     @default(now()) @map("created_at") @db.Timestamp(6)
+  updatedAt DateTime     @default(now()) @updatedAt @map("updated_at") @db.Timestamp(6)
+
+  stocks    StockEntry[]
+
+  @@map("rdn")
 }

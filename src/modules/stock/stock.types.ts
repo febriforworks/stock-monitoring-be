@@ -6,6 +6,7 @@ export interface CreateStockInput {
     avgSell: number;
     percentage: number;
     note?: string;
+    rdnId: string;
 }
 
 export interface UpdateStockInput extends Partial<CreateStockInput> {

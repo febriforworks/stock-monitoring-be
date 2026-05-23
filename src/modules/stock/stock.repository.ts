@@ -5,6 +5,7 @@ export class StockRepository {
     async findAll() {
         return prisma.stockEntry.findMany({
             orderBy: { tradeDate: 'desc' },
+            include: { rdn: true }
         });
     }
 
@@ -18,6 +19,7 @@ export class StockRepository {
                 avgSell: data.avgSell,
                 percentage: data.percentage,
                 note: data.note,
+                rdnId: data.rdnId,
             },
         });
     }
